@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anushka Anna Jagtap - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a3d5c;
+            --secondary: #2d5a7b;
+            --accent: #00b8d4;
+            --light-bg: #f8f9fa;
+            --dark-text: #1a1a1a;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background: linear-gradient(135deg, #f5f7fa 0%, #fff 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(26, 61, 92, 0.15);
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+
+        header .contact-info {
+            font-size: 0.95em;
+            opacity: 0.85;
+            margin-top: 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--accent);
+        }
+
+        section h2 {
+            color: var(--primary);
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        section h2 span {
+            font-size: 1.4em;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .article-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 5px 20px rgba(0, 184, 212, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .article-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+        }
+
+        .article-card h3 {
+            color: var(--primary);
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            margin-top: 5px;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .article-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .badge.published {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .badge.in-progress {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .article-description {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .article-topics {
+            color: #888;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent) 0%, #0099b3 100%);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 184, 212, 0.3);
+        }
+
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .highlight-box h4 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .highlight-box p {
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .skills-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background: var(--light-bg);
+            border: 2px solid var(--border-color);
+            padding: 12px 16px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 500;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent);
+            background: white;
+            color: var(--accent);
+        }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            section {
+                padding: 25px 20px;
+            }
+
+            .highlights {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Anushka Anna Jagtap</h1>
+        <p>Published Researcher & Content Writer</p>
+        <p style="font-size: 0.95em;">Exploring Technology, Finance & AI through Strategic Writing</p>
+        <div class="contact-info">
+            📧 anushkasaj2006@gmail.com | 📍 Pune, Maharashtra
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Quick Overview -->
+        <section>
+            <h2><span>✨</span> About</h2>
+            <p style="font-size: 1.05em; color: #555; line-height: 1.8;">
+                BTech student in Information Technology at MMCOE Karvenagar with published research on blockchain technology and AI systems. 
+                Contributor to <strong>Prism Technical Magazine</strong>, focusing on emerging technologies and their real-world impact. 
+                Combining strong analytical skills with exceptional writing abilities to communicate complex concepts clearly.
+            </p>
+
+            <div class="highlights">
+                <div class="highlight-box">
+                    <h4>CGPA</h4>
+                    <p>9.09/10</p>
+                </div>
+                <div class="highlight-box">
+                    <h4>Publications</h4>
+                    <p>2 Articles</p>
+                </div>
+                <div class="highlight-box">
+                    <h4>Focus</h4>
+                    <p>Tech & Marketing</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Published Articles -->
+        <section>
+            <h2><span>📰</span> Published Articles</h2>
+
+            <div class="articles-grid">
+                <div class="article-card">
+                    <h3>Stablecoins & Stable Money: The Future of Financial Systems</h3>
+                    <div class="article-meta">
+                        <span><strong>Publication:</strong> Prism Technical Magazine</span>
+                        <span><strong>Status:</strong> <span class="badge published">Published</span></span>
+                    </div>
+                    <p class="article-description">
+                        Comprehensive analysis of blockchain-based monetary systems and stablecoins. Explores different stablecoin models 
+                        (algorithmic, collateralized, fiat-backed), their role in financial stability, adoption challenges, and potential 
+                        impact on traditional banking and the global financial ecosystem.
+                    </p>
+                    <p class="article-topics">
+                        <strong>Topics:</strong> Cryptocurrency • Blockchain Technology • Monetary Policy • Financial Stability • Market Analysis
+                    </p>
+                </div>
+
+                <div class="article-card">
+                    <h3>Memory Walls in AI: Architecting Neural System Memory</h3>
+                    <div class="article-meta">
+                        <span><strong>Publication:</strong> Prism Technical Magazine</span>
+                        <span><strong>Status:</strong> <span class="badge in-progress">In Progress</span></span>
+                    </div>
+                    <p class="article-description">
+                        Ongoing research exploring how artificial intelligence systems utilize and optimize memory structures in machine learning models. 
+                        Investigates memory hierarchies, attention mechanisms, cache optimization, and novel approaches to improving AI performance 
+                        through innovative memory architecture design.
+                    </p>
+                    <p class="article-topics">
+                        <strong>Topics:</strong> Machine Learning • Memory Architecture • Neural Networks • Attention Mechanisms • Performance Optimization
+                    </p>
+                </div>
+            </div>
+
+            <a href="https://drive.google.com/drive/folders/1vYkj_Vb0UeMb60x8AJRBVCVFpJa9moGF" target="_blank" class="cta-button">
+                📁 View All Articles in Prism Magazine
+            </a>
+        </section>
+
+        <!-- Skills & Competencies -->
+        <section>
+            <h2><span>🎯</span> Skills & Competencies</h2>
+
+            <div style="margin-bottom: 25px;">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Research & Writing</h3>
+                <div class="skills-list">
+                    <div class="skill-tag">Technical Writing</div>
+                    <div class="skill-tag">Research Analysis</div>
+                    <div class="skill-tag">Content Strategy</div>
+                    <div class="skill-tag">Data Analysis</div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Marketing & Business</h3>
+                <div class="skills-list">
+                    <div class="skill-tag">Brand Strategy</div>
+                    <div class="skill-tag">Digital Marketing</div>
+                    <div class="skill-tag">Market Research</div>
+                    <div class="skill-tag">Strategic Messaging</div>
+                </div>
+            </div>
+
+            <div>
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Soft Skills</h3>
+                <div class="skills-list">
+                    <div class="skill-tag">Leadership</div>
+                    <div class="skill-tag">Communication</div>
+                    <div class="skill-tag">Problem Solving</div>
+                    <div class="skill-tag">Critical Thinking</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements -->
+        <section>
+            <h2><span>🏆</span> Achievements</h2>
+            <ul style="list-style: none; space-y: 15px;">
+                <li style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color);">
+                    <strong style="color: var(--primary);">Published Researcher</strong> - 1 published article, 1 in progress at Prism Technical Magazine
+                </li>
+                <li style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color);">
+                    <strong style="color: var(--primary);">Academic Excellence</strong> - CGPA 9.09/10 in BTech Information Technology
+                </li>
+                <li style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color);">
+                    <strong style="color: var(--primary);">Public Speaking</strong> - 3-time winner of Ramkrishna Mission Speech Competition (school)
+                </li>
+                <li style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color);">
+                    <strong style="color: var(--primary);">Community Engagement</strong> - Volunteer at children's home, demonstrating social responsibility
+                </li>
+                <li>
+                    <strong style="color: var(--primary);">Continuous Learning</strong> - Currently completing HubSpot Academy Digital Marketing Course
+                </li>
+            </ul>
+        </section>
+
+        <!-- Call to Action -->
+        <section style="text-align: center; border-left: none;">
+            <h2 style="justify-content: center;"><span>💼</span> Let's Connect</h2>
+            <p style="font-size: 1.05em; color: #555; margin-bottom: 25px;">
+                Interested in discussing emerging technologies, marketing strategies, or content creation? Let's talk!
+            </p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="mailto:anushkasaj2006@gmail.com" class="cta-button">📧 Send Email</a>
+                <a href="https://drive.google.com/drive/folders/1vYkj_Vb0UeMb60x8AJRBVCVFpJa9moGF" target="_blank" class="cta-button" style="background: linear-gradient(135deg, var(--primary), var(--secondary));">📁 View Publications</a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p><strong>Anushka Anna Jagtap</strong></p>
+        <p>📧 anushkasaj2006@gmail.com | 📍 Pune, Maharashtra</p>
+        <p style="margin-top: 15px; font-size: 0.9em; opacity: 0.8;">
+            Portfolio of Publications & Research | Last Updated: 2025
+        </p>
+    </footer>
+</body>
+</html>
